@@ -8,8 +8,6 @@ is_translation: true
 pair_id: 2026-11-28-to-make-ai-work-for-everyone-help-everyone-work-with-ai
 ---
 
-*本文译自英文原文：[To Make AI Work for Everyone, Help Everyone Work with AI](/blogs/2026/11/to-make-ai-work-for-everyone-help-everyone-work-with-ai/)。*
-
 最近我一直在想一个简单的道理：要让 AI 为每个人服务，最好的办法之一就是帮助每个人主动使用 AI。我所设想的是一种日常 AI（everyday AI）的未来，即各行各业的人都能像今天使用互联网一样自然地使用 AI。从 [ChatGPT](https://www.reuters.com/technology/chatgpt-app-hits-1-billion-monthly-active-users-record-time-data-shows-2026-06-02/)、[OpenClaw](https://github.blog/open-source/maintainers/openclaw-went-viral-meet-the-maintainers-building-and-securing-it/) 到 [Muse](https://techcrunch.com/2026/10/20/metas-muse-hits-10m-u-s-downloads-in-40-days-a-milestone-reached-by-only-11-other-apps/)，这些 AI 产品以前所罕见的速度增长，说明我们正在朝这个方向迈进。
 
 我们往往把日常 AI 视为一种目标，但在我看来，它也是一种手段。我相信，要实现个人超级智能（personal superintelligence）的愿景，最好的途径之一就是帮助人们认真地、有实质性地、在日常生活中使用 AI。这也是我发起 [OpenDoers](https://weopendoers.org/) 的主要初衷。我也很高兴看到类似的尝试，比如 OpenAI 的 [OpenWorks](https://openai.com/openworks/)，它为当地的 AI 从业者提供资金，帮助小企业将 AI 用到实际工作中。
