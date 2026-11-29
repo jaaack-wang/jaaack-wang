@@ -1,6 +1,7 @@
 {% assign page_lang = page.lang | default: "en" %}
 <!doctype html>
 <html lang="{{ page_lang }}">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,6 +28,7 @@
   </script>
   <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v=20260716-5">
 </head>
+
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -44,40 +46,40 @@
   {% assign translated_json = translated_raw | jsonify %}
   {% assign is_translated = false %}
   {% if translated_raw == true or translated_json == '"true"' or translated_json == 'true' %}
-    {% assign is_translated = true %}
+  {% assign is_translated = true %}
   {% endif %}
 
   {% assign language = page.lang | default: "en" | append: "" %}
   {% assign is_chinese = false %}
   {% if language contains "zh" %}
-    {% assign is_chinese = true %}
+  {% assign is_chinese = true %}
   {% endif %}
 
   {% assign sibling_candidates = site.posts | where: "pair_id", page.pair_id %}
   {% if page.approx_date %}
-    {% assign sibling_candidates = sibling_candidates | where: "approx_date", page.approx_date %}
+  {% assign sibling_candidates = sibling_candidates | where: "approx_date", page.approx_date %}
   {% endif %}
   {% assign sibling = sibling_candidates | where_exp: "post", "post.lang != page.lang" | first %}
 
   {% if sibling %}
-    {% if is_translated %}
-      {% assign original_post = sibling %}
-      {% assign translation_post = page %}
-    {% else %}
-      {% assign original_post = page %}
-      {% assign translation_post = sibling %}
-    {% endif %}
+  {% if is_translated %}
+  {% assign original_post = sibling %}
+  {% assign translation_post = page %}
+  {% else %}
+  {% assign original_post = page %}
+  {% assign translation_post = sibling %}
+  {% endif %}
   {% endif %}
 
   {% assign human_date = nil %}
   {% if page.display_date %}
-    {% assign human_date = page.display_date %}
+  {% assign human_date = page.display_date %}
   {% elsif page.approx_date %}
-    {% assign date_parts = page.approx_date | split: "-" %}
-    {% assign month_number = date_parts[1] | plus: 0 %}
-    {% assign month_index = month_number | minus: 1 %}
-    {% assign month_names = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" | split: "," %}
-    {% assign human_date = month_names[month_index] | append: " " | append: date_parts[0] %}
+  {% assign date_parts = page.approx_date | split: "-" %}
+  {% assign month_number = date_parts[1] | plus: 0 %}
+  {% assign month_index = month_number | minus: 1 %}
+  {% assign month_names = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" | split: "," %}
+  {% assign human_date = month_names[month_index] | append: " " | append: date_parts[0] %}
   {% endif %}
 
   <main id="main" class="post-shell">
@@ -85,38 +87,40 @@
       <header class="post-header">
         <h1>{{ page.title }}</h1>
         <p class="post-meta">
-          <time datetime="{{ page.date | date_to_xmlschema }}">{% if human_date %}{{ human_date }}{% else %}{{ page.date | date: "%b %-d, %Y" }}{% endif %}</time>
+          <time datetime="{{ page.date | date_to_xmlschema }}">{% if human_date %}{{ human_date }}{% else %}{{ page.date
+            | date: "%b %-d, %Y" }}{% endif %}</time>
           {% if page.tags and page.tags.size > 0 %}
-            <span aria-hidden="true">·</span>
-            <span class="post-tags">
-              {% for tag in page.tags %}<span>#{{ tag }}</span>{% unless forloop.last %}, {% endunless %}{% endfor %}
-            </span>
+          <span aria-hidden="true">·</span>
+          <span class="post-tags">
+            {% for tag in page.tags %}<span>#{{ tag }}</span>{% unless forloop.last %}, {% endunless %}{% endfor %}
+          </span>
           {% endif %}
         </p>
 
         {% if sibling %}
-          <div class="post-actions">
-            <p class="language-switch">
-              {% if is_chinese %}
-                <a href="{{ sibling.url | relative_url }}">Read in English</a>
-              {% else %}
-                <a href="{{ sibling.url | relative_url }}" lang="zh-Hans">阅读中文</a>
-              {% endif %}
-            </p>
-            <button id="compareToggle" class="compare-toggle" type="button" aria-controls="compareView" aria-expanded="false" hidden>
-              Dual View
-            </button>
-          </div>
+        <div class="post-actions">
+          <p class="language-switch">
+            {% if is_chinese %}
+            <a href="{{ sibling.url | relative_url }}">Read in English</a>
+            {% else %}
+            <a href="{{ sibling.url | relative_url }}" lang="zh-Hans">阅读中文</a>
+            {% endif %}
+          </p>
+          <button id="compareToggle" class="compare-toggle" type="button" aria-controls="compareView"
+            aria-expanded="false" hidden>
+            Dual View
+          </button>
+        </div>
         {% endif %}
 
         {% if is_translated %}
-          <p class="post-disclaimer">
-            {% if is_chinese %}
-              免责声明：本文译文由 GPT-5.2 翻译生成，原文为英文。
-            {% else %}
-              Translated by GPT-5.2 (refined by GPT-5.6 Sol via Codex)
-            {% endif %}
-          </p>
+        <p class="post-disclaimer">
+          {% if is_chinese %}
+          免责声明：本文译文由 GPT-5.2 翻译生成，原文为英文。
+          {% else %}
+          Translated by GPT-5.2 (refined by GPT-5.6 Sol via Codex)
+          {% endif %}
+        </p>
         {% endif %}
       </header>
 
@@ -126,188 +130,186 @@
 
       {% assign nav_pool = "" | split: "" %}
       {% for candidate in site.posts %}
-        {% assign candidate_raw = candidate.is_translation | default: candidate.translated | default: false %}
-        {% assign candidate_json = candidate_raw | jsonify %}
-        {% assign candidate_is_translated = false %}
-        {% if candidate_raw == true or candidate_json == '"true"' or candidate_json == 'true' %}
-          {% assign candidate_is_translated = true %}
-        {% endif %}
-        {% if candidate_is_translated == is_translated %}
-          {% assign nav_pool = nav_pool | push: candidate %}
-        {% endif %}
+      {% assign candidate_raw = candidate.is_translation | default: candidate.translated | default: false %}
+      {% assign candidate_json = candidate_raw | jsonify %}
+      {% assign candidate_is_translated = false %}
+      {% if candidate_raw == true or candidate_json == '"true"' or candidate_json == 'true' %}
+      {% assign candidate_is_translated = true %}
+      {% endif %}
+      {% if candidate_is_translated == is_translated %}
+      {% assign nav_pool = nav_pool | push: candidate %}
+      {% endif %}
       {% endfor %}
 
       {% assign newer_post = nil %}
       {% assign older_post = nil %}
       {% for candidate in nav_pool %}
-        {% if candidate.url == page.url %}
-          {% assign current_index = forloop.index0 %}
-          {% if current_index > 0 %}
-            {% assign newer_index = current_index | minus: 1 %}
-            {% assign newer_post = nav_pool[newer_index] %}
-          {% endif %}
-          {% assign older_index = current_index | plus: 1 %}
-          {% if older_index < nav_pool.size %}
-            {% assign older_post = nav_pool[older_index] %}
-          {% endif %}
-          {% break %}
-        {% endif %}
-      {% endfor %}
-
-      {% if newer_post or older_post %}
-        <nav class="post-navigation" aria-label="Adjacent posts">
-          <div>
-            {% if older_post %}<a href="{{ older_post.url | relative_url }}">← Older<br><span>{{ older_post.title }}</span></a>{% endif %}
-          </div>
-          <div class="post-navigation-newer">
-            {% if newer_post %}<a href="{{ newer_post.url | relative_url }}">Newer →<br><span>{{ newer_post.title }}</span></a>{% endif %}
-          </div>
+      {% if candidate.url == page.url %}
+      {% assign current_index = forloop.index0 %}
+      {% if current_index > 0 %}
+      {% assign newer_index = current_index | minus: 1 %}
+      {% assign newer_post = nav_pool[newer_index] %}
+      {% endif %}
+      {% assign older_index = current_index | plus: 1 %}
+      {% if older_index < nav_pool.size %} {% assign older_post=nav_pool[older_index] %} {% endif %} {% break %} {%
+        endif %} {% endfor %} {% if newer_post or older_post %} <nav class="post-navigation"
+        aria-label="Adjacent posts">
+        <div>
+          {% if older_post %}<a href="{{ older_post.url | relative_url }}">← Older<br><span>{{ older_post.title
+              }}</span></a>{% endif %}
+        </div>
+        <div class="post-navigation-newer">
+          {% if newer_post %}<a href="{{ newer_post.url | relative_url }}">Newer →<br><span>{{ newer_post.title
+              }}</span></a>{% endif %}
+        </div>
         </nav>
-      {% endif %}
+        {% endif %}
 
-      {% assign cutoff = site.writing_archive_year | default: 2020 %}
-      {% assign post_year = page.date | date: "%Y" | plus: 0 %}
-      {% if post_year < cutoff %}
-        {% assign back_url = '/blogs/archive/' %}
-        {% assign back_label = 'Back to Archive' %}
-      {% else %}
-        {% assign back_url = '/blogs/' %}
-        {% assign back_label = 'Back to writing' %}
-      {% endif %}
-
-      <footer class="post-footer">
-        <p class="post-legal">&copy; {{ page.date | date: "%Y" }} {{ site.title }}. No automated scraping, dataset inclusion, or machine-learning training without written permission.</p>
-        <p><a href="{{ back_url | relative_url }}">← {{ back_label }}</a></p>
-      </footer>
+        {% assign cutoff = site.writing_archive_year | default: 2020 %}
+        {% assign post_year = page.date | date: "%Y" | plus: 0 %}
+        {% if post_year < cutoff %} {% assign back_url='/blogs/archive/' %} {% assign back_label='Back to Archive' %} {%
+          else %} {% assign back_url='/blogs/' %} {% assign back_label='Back to writing' %} {% endif %} <footer
+          class="post-footer">
+          <p class="post-legal">&copy; {{ page.date | date: "%Y" }} {{ site.title }}. No automated scraping, dataset
+            inclusion, or machine-learning training without written permission.</p>
+          <p><a href="{{ back_url | relative_url }}">← {{ back_label }}</a></p>
+          </footer>
     </article>
 
     {% if sibling %}
-      <section id="compareView" class="compare-view" aria-label="Side-by-side post comparison" hidden>
-        <div class="compare-toolbar">
-          <a class="compare-toolbar-back" href="{{ back_url | relative_url }}">← {{ back_label }}</a>
-          <button id="compareClose" class="compare-close" type="button">Single view</button>
+    <section id="compareView" class="compare-view" aria-label="Side-by-side post comparison" hidden>
+      <div class="compare-toolbar">
+        <a class="compare-toolbar-back" href="{{ back_url | relative_url }}">← {{ back_label }}</a>
+        <button id="compareClose" class="compare-close" type="button">Single view</button>
+      </div>
+      <div class="compare-grid">
+        <section class="compare-column" aria-labelledby="compare-original-title">
+          <header class="compare-column-header">
+            <p>Original</p>
+            <h2 id="compare-original-title">{{ original_post.title }}</h2>
+          </header>
+          <iframe id="compareOriginalFrame" data-src="{{ original_post.url | relative_url }}"
+            title="Original post: {{ original_post.title | escape }}" loading="lazy"></iframe>
+        </section>
+        <section class="compare-column" aria-labelledby="compare-translation-title">
+          <header class="compare-column-header">
+            <p>Translation</p>
+            <h2 id="compare-translation-title">{{ translation_post.title }}</h2>
+          </header>
+          <iframe id="compareTranslationFrame" data-src="{{ translation_post.url | relative_url }}"
+            title="Translated post: {{ translation_post.title | escape }}" loading="lazy"></iframe>
+        </section>
+      </div>
+      <nav class="compare-navigation" aria-label="Dual View navigation">
+        <div>
+          {% if older_post %}<a href="{{ older_post.url | relative_url }}?compare=1">← Older</a>{% endif %}
         </div>
-        <div class="compare-grid">
-          <section class="compare-column" aria-labelledby="compare-original-title">
-            <header class="compare-column-header">
-              <p>Original</p>
-              <h2 id="compare-original-title">{{ original_post.title }}</h2>
-            </header>
-            <iframe
-              id="compareOriginalFrame"
-              data-src="{{ original_post.url | relative_url }}"
-              title="Original post: {{ original_post.title | escape }}"
-              loading="lazy"></iframe>
-          </section>
-          <section class="compare-column" aria-labelledby="compare-translation-title">
-            <header class="compare-column-header">
-              <p>Translation</p>
-              <h2 id="compare-translation-title">{{ translation_post.title }}</h2>
-            </header>
-            <iframe
-              id="compareTranslationFrame"
-              data-src="{{ translation_post.url | relative_url }}"
-              title="Translated post: {{ translation_post.title | escape }}"
-              loading="lazy"></iframe>
-          </section>
+        <a class="compare-back" href="{{ back_url | relative_url }}">← {{ back_label }}</a>
+        <div class="compare-newer">
+          {% if newer_post %}<a href="{{ newer_post.url | relative_url }}?compare=1">Newer →</a>{% endif %}
         </div>
-        <nav class="compare-navigation" aria-label="Dual View navigation">
-          <div>
-            {% if older_post %}<a href="{{ older_post.url | relative_url }}?compare=1">← Older</a>{% endif %}
-          </div>
-          <a class="compare-back" href="{{ back_url | relative_url }}">← {{ back_label }}</a>
-          <div class="compare-newer">
-            {% if newer_post %}<a href="{{ newer_post.url | relative_url }}?compare=1">Newer →</a>{% endif %}
-          </div>
-        </nav>
-      </section>
+      </nav>
+    </section>
     {% endif %}
   </main>
 
   {% if sibling %}
-    <script>
-      (function () {
-        var params = new URLSearchParams(window.location.search);
-        if (params.get('embed') === '1') return;
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('embed') === '1') return;
 
-        var shell = document.getElementById('main');
-        var singlePost = document.getElementById('singlePost');
-        var compareView = document.getElementById('compareView');
-        var compareToggle = document.getElementById('compareToggle');
-        var compareClose = document.getElementById('compareClose');
-        var originalFrame = document.getElementById('compareOriginalFrame');
-        var translationFrame = document.getElementById('compareTranslationFrame');
-        var desktop = window.matchMedia('(min-width: 901px)');
+      var shell = document.getElementById('main');
+      var singlePost = document.getElementById('singlePost');
+      var compareView = document.getElementById('compareView');
+      var compareToggle = document.getElementById('compareToggle');
+      var compareClose = document.getElementById('compareClose');
+      var originalFrame = document.getElementById('compareOriginalFrame');
+      var translationFrame = document.getElementById('compareTranslationFrame');
+      var desktop = window.matchMedia('(min-width: 901px)');
 
-        if (!shell || !singlePost || !compareView || !compareToggle || !compareClose) return;
-        compareToggle.hidden = false;
+      if (!shell || !singlePost || !compareView || !compareToggle || !compareClose) return;
+      compareToggle.hidden = false;
 
-        function embeddedUrl(path) {
-          var url = new URL(path, window.location.origin);
-          url.searchParams.set('embed', '1');
-          return url.pathname + url.search + url.hash;
-        }
+      function embeddedUrl(path) {
+        var url = new URL(path, window.location.origin);
+        url.searchParams.set('embed', '1');
+        return url.pathname + url.search + url.hash;
+      }
 
-        function loadFrames() {
-          [originalFrame, translationFrame].forEach(function (frame) {
-            if (frame && !frame.getAttribute('src')) {
-              frame.setAttribute('src', embeddedUrl(frame.getAttribute('data-src')));
-            }
-          });
-        }
-
-        function setUrl(compare, replace) {
-          var url = new URL(window.location.href);
-          if (compare) {
-            url.searchParams.set('compare', '1');
-          } else {
-            url.searchParams.delete('compare');
-          }
-          window.history[replace ? 'replaceState' : 'pushState']({}, '', url.pathname + url.search + url.hash);
-        }
-
-        function setComparison(compare, focusControl) {
-          var enabled = compare && desktop.matches;
-          shell.classList.toggle('is-comparing', enabled);
-          singlePost.hidden = enabled;
-          compareView.hidden = !enabled;
-          compareToggle.setAttribute('aria-expanded', enabled ? 'true' : 'false');
-
-          if (enabled) {
-            loadFrames();
-            if (focusControl) compareClose.focus();
-          } else if (focusControl) {
-            compareToggle.focus();
-          }
-        }
-
-        compareToggle.addEventListener('click', function () {
-          setComparison(true, true);
-          setUrl(true, false);
-        });
-
-        compareClose.addEventListener('click', function () {
-          setComparison(false, true);
-          setUrl(false, false);
-        });
-
-        window.addEventListener('popstate', function () {
-          var current = new URLSearchParams(window.location.search);
-          setComparison(current.get('compare') === '1', false);
-        });
-
-        desktop.addEventListener('change', function (event) {
-          if (!event.matches && shell.classList.contains('is-comparing')) {
-            setComparison(false, false);
-            setUrl(false, true);
+      function loadFrames() {
+        [originalFrame, translationFrame].forEach(function (frame) {
+          if (frame && !frame.getAttribute('src')) {
+            frame.setAttribute('src', embeddedUrl(frame.getAttribute('data-src')));
           }
         });
+      }
 
-        if (params.get('compare') === '1' && desktop.matches) {
-          setComparison(true, false);
+      function setUrl(compare, replace) {
+        var url = new URL(window.location.href);
+        if (compare) {
+          url.searchParams.set('compare', '1');
+        } else {
+          url.searchParams.delete('compare');
         }
-      })();
-    </script>
+        window.history[replace ? 'replaceState' : 'pushState']({}, '', url.pathname + url.search + url.hash);
+      }
+
+      function setComparison(compare, focusControl) {
+        var enabled = compare && desktop.matches;
+        shell.classList.toggle('is-comparing', enabled);
+        singlePost.hidden = enabled;
+        compareView.hidden = !enabled;
+        compareToggle.setAttribute('aria-expanded', enabled ? 'true' : 'false');
+
+        if (enabled) {
+          loadFrames();
+          if (focusControl) compareClose.focus();
+        } else if (focusControl) {
+          compareToggle.focus();
+        }
+      }
+
+      compareToggle.addEventListener('click', function () {
+        setComparison(true, true);
+        setUrl(true, false);
+      });
+
+      compareClose.addEventListener('click', function () {
+        setComparison(false, true);
+        setUrl(false, false);
+      });
+
+      window.addEventListener('popstate', function () {
+        var current = new URLSearchParams(window.location.search);
+        setComparison(current.get('compare') === '1', false);
+      });
+
+      desktop.addEventListener('change', function (event) {
+        if (!event.matches && shell.classList.contains('is-comparing')) {
+          setComparison(false, false);
+          setUrl(false, true);
+        }
+      });
+
+      if (params.get('compare') === '1' && desktop.matches) {
+        setComparison(true, false);
+      }
+    })();
+  </script>
   {% endif %}
+
+  <script>
+    document.querySelectorAll('.post-content a[href]').forEach(link => {
+      if (
+        ['http:', 'https:'].includes(link.protocol) &&
+        link.origin !== window.location.origin
+      ) {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+    });
+  </script>
 </body>
+
 </html>
