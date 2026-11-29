@@ -23,11 +23,19 @@ permalink: /blogs/tags/
 
   <main id="main" class="writing-shell">
     <header class="writing-intro">
-      <p class="page-kicker"><a href="{{ '/blogs/archive/' | relative_url }}">Archive</a></p>
       <h1>Tags</h1>
     </header>
 
     {% assign originals = site.posts | where_exp: "post", "post.is_translation != true" %}
+    {% assign cutoff = site.writing_archive_year | default: 2020 | plus: 0 %}
+    {% assign current_posts = "" | split: "" %}
+    {% for post in originals %}
+      {% assign post_year = post.date | date: "%Y" | plus: 0 %}
+      {% if post_year >= cutoff %}
+        {% assign current_posts = current_posts | push: post %}
+      {% endif %}
+    {% endfor %}
+    {% assign originals = current_posts %}
     {% assign tag_names_csv = originals | map: "tags" | join: "," %}
     {% assign tag_names = tag_names_csv | split: "," | uniq | sort_natural %}
 
