@@ -14,7 +14,7 @@ We often think of everyday AI as an end, but I also see it as a means. I believe
 
 My mental model for this revolves around two mutually reinforcing flywheels: one driven by data and the other by economics.
 
-![Two mutually reinforcing flywheels toward everyday AI](_posts/2026/everyday_ai_flywheels.png)
+![Two mutually reinforcing flywheels toward everyday AI]({{ '/assets/images/posts/2026/everyday_ai_flywheels.png' | relative_url }})
 
 **The data flywheel.** AI labs spend a great deal of money acquiring high-quality training data, and companies like Scale AI, Surge AI, and Mercor have built entire businesses around this need. Yet some of the most valuable data for building personal intelligence may come from people simply using AI in their daily lives. As more people from different backgrounds use AI for more tasks, they generate increasingly diverse real-world interaction data. With appropriate consent and privacy protections, these data can support better model training and personalization. The more people use AI to get things done, the more opportunities AI has to learn how to get things done for people.
 

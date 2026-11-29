@@ -16,8 +16,7 @@ pair_id: 2026-11-28-to-make-ai-work-for-everyone-help-everyone-work-with-ai
 
 我对这件事的理解主要基于两个相互促进的飞轮：数据飞轮和经济飞轮。
 
-![推动日常 AI 发展的两个相互促进的飞轮](_posts/2026/everyday_ai_flywheels.png)
-
+![推动日常 AI 发展的两个相互促进的飞轮]({{ '/assets/images/posts/2026/everyday_ai_flywheels.png' | relative_url }})
 
 **数据飞轮。** AI 实验室花费大量资金获取高质量的训练数据，Scale AI、Surge AI 和 Mercor 等公司正是围绕这一需求建立起了自己的业务。然而，构建个人智能所需的一些最有价值的数据，可能就来自人们日常使用 AI 的过程。随着越来越多来自不同背景的人使用 AI 完成越来越多的任务，真实世界的交互数据也会变得更加丰富多样。在获得用户同意并妥善保护隐私的前提下，这些数据可以用于改进模型训练和个性化。人们越多地用 AI 来做事，AI 就越有机会学会如何帮人们做事。
 
