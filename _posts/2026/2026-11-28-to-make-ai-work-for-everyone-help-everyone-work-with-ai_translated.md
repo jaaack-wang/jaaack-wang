@@ -24,4 +24,4 @@ pair_id: 2026-11-28-to-make-ai-work-for-everyone-help-everyone-work-with-ai
 
 让我对这个想法尤其感兴趣的是，我们在充分利用现有 AI 方面还有很大的空间。我是文科出身，曾花费大量时间通过反复试错自学编程。今天，当初许多让我费尽心思的事情，只需向 AI 输入简单的提示词就能完成。然而，[世界上大多数人仍未使用生成式 AI](https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/)，而在工作之外的使用场景中，[用 AI 提问仍然比用 AI 做事更为普遍](https://openai.com/index/how-the-world-is-putting-chatgpt-to-work/)。成本是一个障碍，很多人不了解 AI 已经能够做什么，以及既有习惯难以改变，也是障碍。即便 AI 研究没有任何新的突破，我们在这方面仍然有很多事情可以做。
 
-AI 行业目前很大一部分精力都集中在开发下一代 AI 上。我认为，帮助更多人充分利用现有的 AI，同样值得重视。更好的 AI 使更深入的使用成为可能，而更深入的使用也有助于让更好的 AI 成为可能。
+AI 行业目前很大一部分精力都集中在开发下一代 AI 上。我认为，帮助更多人充分利用现有的 AI，同样值得重视。更好的 AI 使更深入的使用成为可能，而更深入的使用也有助于让更好的 AI 成为可能。**我相信，2027 年将是日常 AI 的元年。**
