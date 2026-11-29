@@ -1,8 +1,11 @@
 ---
+layout: post
 title: "To Make AI Work for Everyone, Help Everyone Work with AI"
-date: 2026-11-28
-slug: to-make-ai-work-for-everyone-help-everyone-work-with-ai
+approx_date: "2026-11-28"
 tags: [AI]
+lang: en
+is_translation: false
+pair_id: 2026-11-28-to-make-ai-work-for-everyone-help-everyone-work-with-ai
 ---
 
 I've been thinking a lot lately about a simple idea: one of the best ways to make AI work for everyone is to help everyone actively work with AI. What I have in mind is everyday AI—a future in which people from all walks of life use AI as naturally as they use the internet today. The historically rapid growth of AI products such as [ChatGPT](https://www.reuters.com/technology/chatgpt-app-hits-1-billion-monthly-active-users-record-time-data-shows-2026-06-02/), [OpenClaw](https://github.blog/open-source/maintainers/openclaw-went-viral-meet-the-maintainers-building-and-securing-it/), and [Muse](https://techcrunch.com/2026/10/20/metas-muse-hits-10m-u-s-downloads-in-40-days-a-milestone-reached-by-only-11-other-apps/) suggests that we are moving in this direction.
@@ -11,9 +14,7 @@ We often think of everyday AI as an end, but I also see it as a means. I believe
 
 My mental model for this revolves around two mutually reinforcing flywheels: one driven by data and the other by economics.
 
-![Two mutually reinforcing flywheels toward everyday AI](everyday_ai_flywheels.png)
-
-*Two mutually reinforcing flywheels toward everyday AI.*
+![Two mutually reinforcing flywheels toward everyday AI](_posts/2026/everyday_ai_flywheels.png)
 
 **The data flywheel.** AI labs spend a great deal of money acquiring high-quality training data, and companies like Scale AI, Surge AI, and Mercor have built entire businesses around this need. Yet some of the most valuable data for building personal intelligence may come from people simply using AI in their daily lives. As more people from different backgrounds use AI for more tasks, they generate increasingly diverse real-world interaction data. With appropriate consent and privacy protections, these data can support better model training and personalization. The more people use AI to get things done, the more opportunities AI has to learn how to get things done for people.
 
