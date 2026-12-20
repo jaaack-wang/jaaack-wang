@@ -41,17 +41,28 @@ Eunuch Pi: (disdainful, fierce in voice and expression, letting out a loud, long
 
 (sings):
 
-Jin is in peril, Jin is in peril,  
-Rebellious ministers, traitorous sons, plot treason.  
-Jin’s revival is far from being reached.  
-Jin is in peril, Jin is in peril,  
-I cannot see the Marquis of Jin’s face—  
-Heaven’s mandate may in the end be wiped out here.  
-Jin is in peril, Jin is in peril,  
-You do not take the state’s fate to heart,  
-Only making later men sit and sigh.  
-Jin’s revival is far from being reached,  
-Heaven’s mandate may in the end be wiped out here,  
+Jin is in peril, Jin is in peril,
+
+Rebellious ministers, traitorous sons, plot treason.
+
+Jin’s revival is far from being reached.
+
+Jin is in peril, Jin is in peril,
+
+I cannot see the Marquis of Jin’s face—
+
+Heaven’s mandate may in the end be wiped out here.
+
+Jin is in peril, Jin is in peril,
+
+You do not take the state’s fate to heart,
+
+Only making later men sit and sigh.
+
+Jin’s revival is far from being reached,
+
+Heaven’s mandate may in the end be wiped out here,
+
 Only making later men sit and sigh.
 
 Marquis of Jin: (voice from inside the hall) Guards! (sternly) Who outside makes a racket, drumming up gloom with song?
@@ -72,14 +83,21 @@ Marquis of Jin: (as if realizing something) Cut off his life! Cut off his life!
 
 (sings):
 
-Nineteen years I wandered abroad,  
-Kin had little grief, foes took joy.  
-What love would a eunuch bear for me?  
-Twice by orders he came to take my life.  
-Now the court has changed, the dynasty replaced—  
-My kin<a id="cite5" href="#ref5">[5]</a> are gone, I alone feel glad.<br>
-The eunuch does not remember the severed sleeve remains;\
-With heart unfathomable, why come suffer so?  
+Nineteen years I wandered abroad,
+
+Kin had little grief, foes took joy.
+
+What love would a eunuch bear for me?
+
+Twice by orders he came to take my life.
+
+Now the court has changed, the dynasty replaced—
+
+My kin<a id="cite5" href="#ref5">[5]</a> are gone, I alone feel glad.
+
+The eunuch does not remember the severed sleeve remains;
+
+With heart unfathomable, why come suffer so?
 
 [The guard exits.]
 
@@ -135,14 +153,20 @@ Eunuch Pi: (slightly pleased) Your words exceed the truth—am I truly so? You f
 
 (sings):
 
-You follow Heaven’s mandate, gain the people’s heart;  
-Our state, within days, will be revived.  
-How could my words divert western waters eastward<a id="cite6" href="#ref6">[6]</a>?\
-Only a red heart illuminates the annals<a id="cite7" href="#ref7">[7]</a>.<br>
+You follow Heaven’s mandate, gain the people’s heart;
 
-You follow Heaven’s mandate, gain the people’s heart;  
-Our state, within days, will be revived.  
-How could my words divert western waters eastward?\
+Our state, within days, will be revived.
+
+How could my words divert western waters eastward<a id="cite6" href="#ref6">[6]</a>?
+
+Only a red heart illuminates the annals<a id="cite7" href="#ref7">[7]</a>.
+
+You follow Heaven’s mandate, gain the people’s heart;
+
+Our state, within days, will be revived.
+
+How could my words divert western waters eastward?
+
 Only a red heart illuminates the annals.
 
 [Suddenly, the hall doors open; Zi Fan enters.]
