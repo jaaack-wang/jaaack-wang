@@ -30,10 +30,10 @@ I find Peter’s story particularly humbling because I seem to have made much th
 
 Knowing about a technology early and seriously putting it to work are two very different things.
 
-What interests me about people like Peter is how much more they get done with AI and, perhaps more importantly, how much more they become willing to attempt. The more extensively we use AI, the more we discover **what we can do with it**, which in turn gives us new ideas about what to do next.
+What interests me about people like Peter is how much more they get done with AI and, perhaps more importantly, how much more they become willing to attempt. The more extensively we use AI, the more we discover what we can do with it, which in turn gives us new ideas about what to do next.
 
 Many people believe that taste becomes increasingly important as AI makes execution cheaper. I largely agree. My own conviction, however, is that for most of us, knowing what we want to do and actually doing it matters even more. After all, much of our taste and expertise develops in the process of doing things, often rather poorly at first.
 
 Even if language models were to stop improving tomorrow, I think most of us would still be discovering new uses for [everyday AI](https://www.zhengxiang-wang.me/blogs/2026/11/to-make-ai-work-for-everyone-help-everyone-work-with-ai/) years from now. In retrospect, I suspect many of us have missed more opportunities by being too conservative about what we could do with AI than by being overly ambitious about it.
 
-The bitter lesson for me is how much easier it has been to appreciate the benefits of scaling language models than to appreciate the benefits of scaling my own use of them. **Still, better late than never.**
+The bitter lesson for me is how much easier it has been to appreciate the benefits of scaling language models than to appreciate the benefits of scaling my own use of them. Still, better late than never.
