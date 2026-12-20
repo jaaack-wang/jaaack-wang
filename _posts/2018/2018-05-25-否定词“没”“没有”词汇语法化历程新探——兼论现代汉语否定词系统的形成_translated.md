@@ -25,10 +25,14 @@ In Modern Chinese, both “没” and “没有” have two uses: as verbs and a
 
 According to *Shuowen Jiezi*, the original meaning of “没” is “to sink, to submerge, to dive into water,” and later it was extended to meanings such as “to inundate; to fall into destitution; to disappear,” etc. Probably in the early Tang it was further extended to the V没 usage meaning “to lack; there is not” (7th century). For example, in *Wang Fanzhi Poems Collated and Annotated*:
 
-(1) 漫作千年调，活得没多时。（〇三五）  
-(2) 人人觅长命，没地可种谷。（一〇三）  
-(3) 恶口深乖礼，条中却没文。（一九七）  
-(4) 相见作先拜，膝下没黄金 <a id="cite1" href="#ref1">[1]</a>。（二一〇）  
+(1) 漫作千年调，活得没多时。（〇三五）
+
+(2) 人人觅长命，没地可种谷。（一〇三）
+
+(3) 恶口深乖礼，条中却没文。（一九七）
+
+(4) 相见作先拜，膝下没黄金 <a id="cite1" href="#ref1">[1]</a>。（二一〇）
+
 (5) 一人吃一个，莫嫌没滋味。（三一八）
 
 However, compared with the synonym “无,” the use of V没 is quite limited: in the whole book of 390 poems, only these 5 instances are found. In most cases “无” is used rather than “没,” for example:
@@ -41,17 +45,22 @@ Pan Wuyun (2002:309) holds that V没 derives from “无,” produced when “�
 
 The emergence of Ad没 is the product of semantic bleaching of V没, closely related to the increasingly frequent use of V没, and the time is also roughly around the Yuan–Ming transition (Ota Tatsuo 2003:279). However, perhaps because it had just emerged and was not yet widely accepted socially, and because in usage it was not as standardized or frequent as the main expressions in the same semantic domain at the time such as “不曾,” Ad没 does not appear in the three representative Yuan and early-Ming colloquial documents cited above. But judging from the fact that in Yuan drama “没” can be used alone as a negative predicative reply (Kōsaka Jun’ichi 1997:245), Ad没 should have emerged around then. For example:
 
-(7) [正末做听科云]扬州奴，你做什么来？[扬州奴云]没。您孩儿商议做买卖哩。  
-(8) [正末云]扬州奴，你说甚的？[扬州奴云]没。（扬州奴，上同。）  
+(7) [正末做听科云]扬州奴，你做什么来？[扬州奴云]没。您孩儿商议做买卖哩。
+
+(8) [正末云]扬州奴，你说甚的？[扬州奴云]没。（扬州奴，上同。）
+
 (9) [正末云]娄肯，曾见什么人来？[娄肯云]没。我则见鬼来。（生金阁第4折）
 
 Also, “没揣的” is a common word in Yuan drama; *Cuihongxiang: Children Reunited in Two Groups* contains three instances, meaning “didn’t expect.” Here “的” is clearly an adverbial suffix marker; “没揣” is a compound, and “没” is an adverbial prefix meaning Ad没. In addition, according to our survey of the EMC Corpus, Ad没 appears 431 times in the late-Ming novel *Jin Ping Mei*, and thereafter it basically maintains this level of use; it is obviously impossible that it appeared out of thin air.
 
 Semantic bleaching often relates to changes in syntactic position (Liu Jian et al. 1995:161). Zhang Yisheng (2000:3–4) once summarized that three kinds of structural relations—verb-object, serial-verb, and coordination—are the main syntactic environments that trigger the adverbialization of Chinese content words (verbs). V没 originally was generally used as the main predicate of a sentence; later it was also used as the first predicate in serial-predicate structures. For pragmatic reasons, it was followed by a predicate-like object or the second predicate of a serial-predicate structure, causing the weakening and bleaching of the verbal nature of V没 and promoting the formation of Ad没. The following examples come from the EMC Corpus:
 
-(10) 是何人，此而立？数伴叫问，都没应挨；推筑再三，方始回答。（敦煌变文集新书•八相变）  
-(11) 侯门相府知有千万，读书人怕没为姻缘。（永乐大典戏文三种•张协状元）  
-(12) 却交我没亲没属，没靠没挨，没米没柴。（元刊杂剧三十种•薛仁贵衣锦还乡记）  
+(10) 是何人，此而立？数伴叫问，都没应挨；推筑再三，方始回答。（敦煌变文集新书•八相变）
+
+(11) 侯门相府知有千万，读书人怕没为姻缘。（永乐大典戏文三种•张协状元）
+
+(12) 却交我没亲没属，没靠没挨，没米没柴。（元刊杂剧三十种•薛仁贵衣锦还乡记）
+
 (13) 君子没恁地直，那婆婆，丈夫也无这般刚。（元刊杂剧三十种•死生交范张鸡黍）
 
 It should be noted that although the EMC Corpus treats the “没” in these examples as a “negative adverb,” in fact they are still V没: in (10) and (11), “没” is used as the first predicate in a serial-predicate structure, and the object “人” is omitted or implicit afterward. In (12) and (13), the predicate-like elements after “没” have strong referentiality, as can be seen from the nominal-verb parallelism before and after, and from the contrast between “没” and “无.” In (13), “没+referential word+adjective” expresses the “没” of “falling short of,” which is generally regarded as V没 (Lü Shuxiang 2002:282).
@@ -66,15 +75,20 @@ In addition, Xu Shiyi (2003:2) also cites several examples to prove that Ad没 a
 
 In Modern Chinese, “没理会” means “didn’t notice,” but the “没理会” cited by Xu Shiyi and Yang Rongxiang cannot be interpreted this way, for example:
 
-(15) 如读书人，初未理会得，却不去究心理会，问他《易》如何，便说中间说话与《书》甚处相类。问他《书》如何，便云与《诗》甚处相类。一齐都没理会。（朱子语类卷18）  
-(16) 何处疼，那面痛，教俺没理会。（西厢记诸宫调）  
+(15) 如读书人，初未理会得，却不去究心理会，问他《易》如何，便说中间说话与《书》甚处相类。问他《书》如何，便云与《诗》甚处相类。一齐都没理会。（朱子语类卷18）
+
+(16) 何处疼，那面痛，教俺没理会。（西厢记诸宫调）
+
 (17) 止缘初间不理会到十分，少刻便没理会那个是白，那个是皂，那个是酸，那个是咸。（朱子语类卷17）
 
 According to our survey of the PKU Corpus, “没理会” occurs 69 times in *Zhuzi Yulei*, among which “没理会处” accounts for 9 instances and “没理会了” accounts for 16. In addition, “没理会” is modified by words such as: 一场 (2 instances), 一个 (2), 一重, 一齐 (3), 一向, 只, 更 (4), 都 (9), etc. Very clearly, Modern Chinese does not have the above kind of usage of “没理会.” On close analysis, “理会” here should be a noun, probably meaning “key point; understanding; insight.” As an idiom, “没理会” can roughly be understood as “not getting the point; having no idea (unable to understand; muddle-headed),” for example:
 
-(18) 初做工夫时，欲做此一事，又碍彼一事，便没理会处。  
-(19) 今人大抵有贪多之病，初来只是一个小没理会，下梢成一个大没理会！  
-(20) 问：“范公说‘从心所以养血气’，如何？”曰：“更没理会。”  
+(18) 初做工夫时，欲做此一事，又碍彼一事，便没理会处。
+
+(19) 今人大抵有贪多之病，初来只是一个小没理会，下梢成一个大没理会！
+
+(20) 问：“范公说‘从心所以养血气’，如何？”曰：“更没理会。”
+
 (21) “以我视，以我听”，恐怕我也没理会。
 
 Of course, we do not deny that “理会” can sometimes also be regarded as a verb, especially as in (17). But even so, the “没” here can only be explained as a general negative adverb, far from Ad没. In (15), earlier there is “初未理会得,” clearly using “未” rather than “没” to express “at first still hadn’t understood thoroughly”; in context, the final “一齐都没理会” means that regarding the three works *Yi*, *Shu*, and *Shi*, they “all did not truly grasp/understand” or “all could not truly grasp/understand.” In (17), “没理会” is set in contrast with “不理会,” and has a result meaning, but it expresses a hypothetical or future negation; it can only be translated as “cannot grasp/discriminate,” rather than “did not/was unable to grasp/discriminate.” Seen this way, the “没理会” in (16) likewise merely says “I can’t make clear where on my body it hurts.”
@@ -95,9 +109,12 @@ Based on our examination of the EMC Corpus, the PKU Corpus, and some related stu
 
 The time when V没有 emerged was probably around the Yuan–Ming transition (14th century). The earliest examples we have seen so far come from the early-Ming *Lao Qida Eonhae*, with a total of 4 instances. From the timing of the earliest examples, V没有 likely emerged earlier than Ad没. For example:
 
-(23) 往年便只是三钱一斤，如今为没有卖的，五钱一斤家也没处寻里。（306B）  
-(24) 我看了也，上下衢都没有，十分老了。（338B）  
-(25) 官星没有，只宜做买卖。（603B）  
+(23) 往年便只是三钱一斤，如今为没有卖的，五钱一斤家也没处寻里。（306B）
+
+(24) 我看了也，上下衢都没有，十分老了。（338B）
+
+(25) 官星没有，只宜做买卖。（603B）
+
 (26) 你卖主自家看，里头没有一锭儿低的。（363B）
 
 In the Yuan-era old version of *Lao Qida*, in the first three examples “没有” is written as “没,” and in the last example it is written as “无,” showing that the probability of scribal error is not high, and also indicating that the lexical status of V没有 had already received official recognition and begun to spread.
@@ -115,9 +132,12 @@ The process whereby V没有 bleached into Ad没有 is clearly the result of func
 | V没有  | 16             | 67                    | 96             | 50              | 654               | 204            | 448                        | 160        |
 | Ad没有 | 1              | 2                     | 7              | 3               | 89                | 16             | 222                        | 30         |
 
-(27) 赤条条的一毫丝线儿也没有在身上。（水浒传第103回）  
-(28) 自幼儿是太子登基，城门也不曾远出，没有见你这等凶汉。（西游记第30回）  
-(29) 迎儿道：“我并没有看见，只怕娘数错了。”（金瓶梅第8回）  
+(27) 赤条条的一毫丝线儿也没有在身上。（水浒传第103回）
+
+(28) 自幼儿是太子登基，城门也不曾远出，没有见你这等凶汉。（西游记第30回）
+
+(29) 迎儿道：“我并没有看见，只怕娘数错了。”（金瓶梅第8回）
+
 (30) 晁大舍看了庚帖，半会子没有做声。 （醒世姻缘第18回）
 
 Among these, the single instance in *Water Margin* comes from after the first hundred chapters and is very likely an addition in a later version, thus not very reliable. Judging from this, Ad没有 should have emerged in the mid-to-late Ming (16th century), and gradually became popular around the Ming–Qing transition.
@@ -136,8 +156,10 @@ This is in fact a misunderstanding. First, this judgment would lead to the parad
 
 The above examples (17) and (31) seem to indicate that before Ad没 emerged, “没” once had an adverbial use expressing general negation. According to our survey of the PKU Corpus, similar examples in *Zhuzi Yulei* include:
 
-(32) 凡人看文字，初看时心尚要走作，道理尚见得未定，犹没奈他何。  
-(33) 看见那做诸侯卿相不是紧要，却不是高尚要恁地说，是他自看得没紧要。  
+(32) 凡人看文字，初看时心尚要走作，道理尚见得未定，犹没奈他何。
+
+(33) 看见那做诸侯卿相不是紧要，却不是高尚要恁地说，是他自看得没紧要。
+
 (34) 但他是与这般人相投，都自恁地没检束。
 
 The complexity is that it is not impossible to take these “没” as V没. For instance, in (32) after “没奈他何” something like “的办法” may be omitted or implicit; in (33) and (34), “紧要” and “检束” may either have been nominalized here or may have been used as nouns in the first place. Just as “理会” in “没理会” discussed in Section 2 is often used as a noun. Cognitively, “V没什么” is semantically related to “不怎么样”; for example, among the official proclamations collected in *Collected Vernacular Steles of the Yuan Dynasty*, many end with “没/无体例的勾当休做,” but there is also one instance of “不依体例的勾当”; “没/无体例” clearly means “不依体例.” The reason why the above “没” can be either verb or adverb is related to the strongly predicate-like component following it (possibly nominal), which creates analytic difficulty. Moreover, this difficulty is sometimes related to dialect factors. For example:
@@ -186,9 +208,12 @@ As is well known, disyllabification is a major trend in the historical developme
 
 2. The successive elimination of “未” and “不曾.” Shi Yuzhi et al. (2000) argue that due to the establishment of result-complement structures and the formation of the aspect marker system in the Song–Yuan period, predicate verb structures generally became bounded, making “未,” which was mainly used to negate unbounded constituents, unable to adapt to the new change, and ultimately eliminated after the 15th century. Although the later “不曾” continued to be used in Ming–Qing colloquial speech, the emergence of the aspect marker “过” weakened the semantic status of “不曾.” In addition, semantically “不曾” negates the predicate’s action and result as a whole (if there is a quantitative element after the predicate, “不曾” also cannot be used), which does not accord with the semantic characteristics of the analytic result-complement structure, and therefore it was gradually replaced by Ad没 and Ad没有. Shi et al.’s discussion is relatively systematic and detailed and is quite enlightening and can be consulted, but it overemphasizes the influence of changes at the syntactic level while neglecting the direct role of disyllabification at the lexical level in the elimination of “未,” thus having some one-sidedness. In fact, as noted in Section 1, “未” was already completely replaced by “不曾” in the Yuan (14th century), not after the 15th century. “不曾” probably emerged in the Six Dynasties, with semantic function roughly equivalent to “未,” and other synonyms used in large quantities in the same period include “未曾”“未尝,” etc. (Yang Rongxiang 1999), all of which indicate the affixation tendency of “未.” Moreover, although “未” has long disappeared from daily colloquial speech, in *Dream of the Red Chamber* we still see many examples where “未” is used before bounded predicates (mostly in expressions with relatively strong written flavor), for example:
 
-(37) 雨村犹未看完，忽听传点，人报：“王老爷来拜。”（第4回）  
-(38) 原来袭人实未睡着，不过故意装睡，引宝玉来怄他顽耍。（第8回）  
-(39) 宝玉……想了一想:“原来他们比我的知觉在先,尚未解悟,我如今何必自寻苦恼?”（第22回）  
+(37) 雨村犹未看完，忽听传点，人报：“王老爷来拜。”（第4回）
+
+(38) 原来袭人实未睡着，不过故意装睡，引宝玉来怄他顽耍。（第8回）
+
+(39) 宝玉……想了一想:“原来他们比我的知觉在先,尚未解悟,我如今何必自寻苦恼?”（第22回）
+
 (40) 一钟茶未吃完，只见那贾琮来问宝玉好。（第24回）
 
 A careful look at the four examples above reveals that when “未” is used before a verb-complement phrase, it generally needs to be preceded by a monosyllabic adverb to make up a disyllabic unit, such as “犹未”, “实未”, “尚未”; otherwise it sounds quite unnatural. This shows that the phasing out of “未” is the result of the combined effect of the internal disyllabification of negative words and the widespread emergence of externally bounded predicates; however, judging from the analysis in this paper, the role of the former should be more direct and profound.
