@@ -46,7 +46,11 @@ permalink: /blogs/archive/
             <h2 id="year-{{ year.name }}">{{ year.name }}</h2>
             <div class="writing-list">
               {% for post in year.items %}
-                {% assign translated_post = site.posts | where: "pair_id", post.pair_id | where: "is_translation", true | first %}
+                {% assign translations = site.posts | where: "pair_id", post.pair_id | where: "is_translation", true %}
+                {% if post.approx_date %}
+                  {% assign translations = translations | where: "approx_date", post.approx_date %}
+                {% endif %}
+                {% assign translated_post = translations | first %}
                 <article class="writing-row">
                   <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
                   <div class="archive-title-pair">
