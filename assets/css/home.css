@@ -726,6 +726,8 @@ h3 {
 }
 
 .compare-column {
+	display: flex;
+	flex-direction: column;
 	min-width: 0;
 }
 
@@ -739,6 +741,7 @@ h3 {
 }
 
 .compare-column-header {
+	flex: 1 0 auto;
 	display: grid;
 	align-content: end;
 	gap: 0.35rem;
@@ -761,6 +764,7 @@ h3 {
 }
 
 .compare-column iframe {
+	flex: none;
 	display: block;
 	width: 100%;
 	height: calc(100vh - 13.25rem);
@@ -798,6 +802,11 @@ h3 {
 
 .compare-newer {
 	text-align: right;
+}
+
+html.compare-embed {
+	scrollbar-gutter: stable;
+	overflow-anchor: none;
 }
 
 html.compare-embed body {
@@ -990,9 +999,73 @@ html.compare-embed .post-article {
 }
 
 @media (max-width: 520px) {
+	.hero-grid {
+		gap: 1.5rem;
+	}
+
+	.hero-copy {
+		gap: 1rem;
+		font-size: clamp(1rem, 4.25vw, 1.125rem);
+		line-height: 1.55;
+	}
+
+	.hero-copy p {
+		text-align: justify;
+		text-wrap: pretty;
+	}
+
+	/* Limit automatic hyphenation to the longer paragraphs. */
+	.hero-copy p:nth-of-type(n + 3) {
+		-webkit-hyphens: auto;
+		hyphens: auto;
+		hyphenate-limit-chars: 9 4 4;
+	}
+
+	.hero-copy a {
+		-webkit-hyphens: none;
+		hyphens: none;
+	}
+
+	.hero-copy p:first-child {
+		color: var(--ink);
+		font-size: clamp(1.125rem, 5.55vw, 1.625rem);
+		font-weight: 500;
+		line-height: 1.35;
+	}
+
+	.hero-copy a[href*="aclanthology.org"] {
+		font-size: 0.92em;
+		letter-spacing: -0.01em;
+		white-space: nowrap;
+	}
+
+	.hero-copy .link-row {
+		display: grid;
+		grid-template-columns: repeat(3, auto);
+		justify-content: space-between;
+		row-gap: 0;
+		font-size: 1rem;
+	}
+
+	.hero-copy .link-row a {
+		display: flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+
 	.writing-row {
 		grid-template-columns: 1fr;
 		gap: 0.2rem;
+	}
+}
+
+@media (max-width: 374px) {
+	.site-name[href="#top"] {
+		font-size: 6.8vw;
+	}
+
+	.hero-copy p {
+		text-align: start;
 	}
 }
 
