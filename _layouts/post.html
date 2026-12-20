@@ -26,7 +26,7 @@
       document.documentElement.classList.add('compare-embed');
     }
   </script>
-  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v=20260716-5">
+  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v=20261220-2">
 </head>
 
 <body>
@@ -263,30 +263,48 @@
       }
 
       var columns = [originalFrame, translationFrame].map(function (frame) {
-        return { frame: frame, paragraphs: [], ready: false, syncedTop: null };
+        return { frame: frame, paragraphs: [], article: null };
       });
+      var pendingLayout;
 
-      function syncParagraphs(source, target) {
-        if (!compareAlign.checked || compareView.hidden) return;
+      function clearSpacing(column) {
+        if (!column.article) return;
+        column.article.style.paddingTop = '';
+        column.paragraphs.forEach(function (p) { p.style.paddingBottom = ''; });
+      }
 
-        var sourceWindow = source.frame.contentWindow;
-        if (sourceWindow.scrollY === source.syncedTop) return;
-        source.syncedTop = null;
+      // Measure the distance between starts, including intervening images and lists.
+      // The final interval makes the two scroll ranges end at the same position.
+      function intervals(column) {
+        var shellRect = column.article.parentElement.getBoundingClientRect();
+        var tops = column.paragraphs.map(function (p) {
+          return p.getBoundingClientRect().top - shellRect.top;
+        });
+        tops.push(shellRect.height);
+        return tops.map(function (top, i) { return i ? top - tops[i - 1] : top; });
+      }
 
-        var index = 0;
-        for (var i = 1; i < source.paragraphs.length; i++) {
-          if (source.paragraphs[i].getBoundingClientRect().top > 1) break;
-          index = i;
-        }
+      function alignParagraphs() {
+        if (compareView.hidden || !compareAlign.checked || compareAlign.disabled) return;
+        var top = originalFrame.contentWindow.scrollY;
+        columns.forEach(clearSpacing);
+        var heights = columns.map(intervals);
+        heights[0].forEach(function (height, i) {
+          var difference = height - heights[1][i];
+          if (!difference) return;
+          var shorter = columns[difference > 0 ? 1 : 0];
+          var space = Math.abs(difference) + 'px';
+          if (i === 0) shorter.article.style.paddingTop = space;
+          else shorter.paragraphs[i - 1].style.paddingBottom = space;
+        });
+        columns.forEach(function (column) {
+          column.frame.contentWindow.scrollTo({ top: top, behavior: 'instant' });
+        });
+      }
 
-        var sourceRect = source.paragraphs[index].getBoundingClientRect();
-        var targetRect = target.paragraphs[index].getBoundingClientRect();
-        var progress = Math.min(1, Math.max(0, -sourceRect.top / Math.max(1, sourceRect.height)));
-        var targetWindow = target.frame.contentWindow;
-        var top = sourceWindow.scrollY === 0 ? 0 :
-          targetWindow.scrollY + targetRect.top + progress * targetRect.height;
-        targetWindow.scrollTo({ top: top, behavior: 'instant' });
-        target.syncedTop = targetWindow.scrollY;
+      function scheduleAlignment() {
+        cancelAnimationFrame(pendingLayout);
+        pendingLayout = requestAnimationFrame(alignParagraphs);
       }
 
       columns.forEach(function (column, index) {
@@ -294,37 +312,46 @@
         column.frame.addEventListener('load', function () {
           var doc = column.frame.contentDocument;
           if (!doc || !doc.querySelector('.post-content')) return;
-          column.paragraphs = Array.from(doc.querySelectorAll('.post-content p')).filter(function (paragraph) {
-            return paragraph.textContent.trim();
+          column.article = doc.querySelector('.post-article');
+          column.paragraphs = Array.from(doc.querySelectorAll('.post-content p')).filter(function (p) {
+            return p.textContent.trim();
           });
-          column.ready = true;
-          column.syncedTop = null;
 
-          var bothReady = other.ready;
-          var canAlign = bothReady && column.paragraphs.length > 0 &&
-            column.paragraphs.length === other.paragraphs.length;
+          var count = column.paragraphs.length;
+          var canAlign = count > 0 && count === other.paragraphs.length;
           compareAlign.disabled = !canAlign;
-          if (!canAlign) compareAlign.checked = false;
-          alignStatus.textContent = bothReady && !canAlign ? '(paragraph counts differ)' : '';
-          column.frame.contentWindow.addEventListener('scroll', function () {
-            syncParagraphs(column, other);
+          compareAlign.checked = canAlign;
+          alignStatus.textContent = other.article && !canAlign ? '(paragraph counts differ)' : '';
+          if (!canAlign) columns.forEach(clearSpacing);
+
+          var win = column.frame.contentWindow;
+          win.addEventListener('scroll', function () {
+            if (compareView.hidden || !compareAlign.checked) return;
+            var target = other.frame.contentWindow;
+            if (target.scrollY !== win.scrollY) target.scrollTo({ top: win.scrollY, behavior: 'instant' });
           }, { passive: true });
+          win.addEventListener('resize', scheduleAlignment);
+          doc.fonts.ready.then(scheduleAlignment);
+          doc.querySelectorAll('.post-content img').forEach(function (img) {
+            if (!img.complete) img.addEventListener('load', scheduleAlignment, { once: true });
+          });
+          scheduleAlignment();
         });
       });
 
       compareAlign.addEventListener('change', function () {
-        columns.forEach(function (column) { column.syncedTop = null; });
-        syncParagraphs(columns[0], columns[1]);
+        if (compareAlign.checked) scheduleAlignment();
+        else columns.forEach(clearSpacing);
       });
 
-      function setUrl(compare, replace) {
+      function setUrl(compare) {
         var url = new URL(window.location.href);
         if (compare) {
           url.searchParams.set('compare', '1');
         } else {
           url.searchParams.delete('compare');
         }
-        window.history[replace ? 'replaceState' : 'pushState']({}, '', url.pathname + url.search + url.hash);
+        window.history.pushState({}, '', url.pathname + url.search + url.hash);
       }
 
       function setComparison(compare, focusControl) {
@@ -336,6 +363,7 @@
 
         if (enabled) {
           loadFrames();
+          scheduleAlignment();
           if (focusControl) compareClose.focus();
         } else if (focusControl) {
           compareToggle.focus();
@@ -344,29 +372,22 @@
 
       compareToggle.addEventListener('click', function () {
         setComparison(true, true);
-        setUrl(true, false);
+        setUrl(true);
       });
 
       compareClose.addEventListener('click', function () {
         setComparison(false, true);
-        setUrl(false, false);
+        setUrl(false);
       });
 
-      window.addEventListener('popstate', function () {
+      function restoreView() {
         var current = new URLSearchParams(window.location.search);
         setComparison(current.get('compare') === '1', false);
-      });
-
-      desktop.addEventListener('change', function (event) {
-        if (!event.matches && shell.classList.contains('is-comparing')) {
-          setComparison(false, false);
-          setUrl(false, true);
-        }
-      });
-
-      if (params.get('compare') === '1' && desktop.matches) {
-        setComparison(true, false);
       }
+
+      window.addEventListener('popstate', restoreView);
+      desktop.addEventListener('change', restoreView);
+      restoreView();
     })();
   </script>
   {% endif %}
