@@ -52,7 +52,7 @@ permalink: /blogs/tags/
             <div class="writing-list">
               {% for post in tagged_posts %}
                 <article class="writing-row">
-                  <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+                  {% include post-date.html post=post %}
                   <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
                 </article>
               {% endfor %}

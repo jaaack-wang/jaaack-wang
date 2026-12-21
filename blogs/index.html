@@ -43,7 +43,7 @@ permalink: /blogs/
         {% if post_year >= cutoff %}
           {% assign has_current = true %}
           <article class="writing-row">
-            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+            {% include post-date.html post=post %}
             <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
           </article>
         {% else %}

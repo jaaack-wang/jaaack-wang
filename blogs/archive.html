@@ -52,7 +52,7 @@ permalink: /blogs/archive/
                 {% endif %}
                 {% assign translated_post = translations | first %}
                 <article class="writing-row">
-                  <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
+                  {% include post-date.html post=post %}
                   <div class="archive-title-pair">
                     <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
                     {% if translated_post %}
