@@ -1,0 +1,13 @@
+{%- comment -%}
+  Older posts use the first of the month as a placeholder when only
+  YYYY-MM is known. Keep an explicit full date even if it falls on the 1st.
+{%- endcomment -%}
+{%- assign post_day = include.post.date | date: "%d" -%}
+{%- if include.post.approx_date.size == 7 and post_day == "01" -%}
+  {%- assign iso_date = include.post.approx_date -%}
+  {%- assign date_label = iso_date | append: "-01" | date: "%b %Y" -%}
+{%- else -%}
+  {%- assign iso_date = include.post.date | date: "%Y-%m-%d" -%}
+  {%- assign date_label = include.post.date | date: "%b %-d, %Y" -%}
+{%- endif -%}
+<time datetime="{{ iso_date }}">{{ include.post.display_date | default: date_label }}</time>
