@@ -71,24 +71,12 @@
   {% endif %}
   {% endif %}
 
-  {% assign human_date = nil %}
-  {% if page.display_date %}
-  {% assign human_date = page.display_date %}
-  {% elsif page.approx_date %}
-  {% assign date_parts = page.approx_date | split: "-" %}
-  {% assign month_number = date_parts[1] | plus: 0 %}
-  {% assign month_index = month_number | minus: 1 %}
-  {% assign month_names = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" | split: "," %}
-  {% assign human_date = month_names[month_index] | append: " " | append: date_parts[0] %}
-  {% endif %}
-
   <main id="main" class="post-shell">
     <article id="singlePost" class="post-article">
       <header class="post-header">
         <h1>{{ page.title }}</h1>
         <p class="post-meta">
-          <time datetime="{{ page.date | date_to_xmlschema }}">{% if human_date %}{{ human_date }}{% else %}{{ page.date
-            | date: "%b %-d, %Y" }}{% endif %}</time>
+          {% include post-date.html post=page %}
           {% if page.tags and page.tags.size > 0 %}
           <span aria-hidden="true">·</span>
           <span class="post-tags">
