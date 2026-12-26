@@ -8,7 +8,7 @@ title: Sacrificial Oration for the Confucius Commemoration Ceremony at Yuelu Aca
 tags:
   - Classical Chinese
 ---
-<aside role="note" style="margin-bottom: 1.45rem;">Note: Passages from this piece were selected for the ceremony’s <a href="https://m.sohu.com/n/469395252/">official oration</a>.</aside>
+<aside role="note" style="margin-bottom: 1.45rem;">Note: This piece was selected from submissions for <a href="https://m.sohu.com/n/469395252/">Yuelu Academy’s 2016 ceremony honoring Confucius</a>.</aside>
 
 In this mid-autumn of the Bingshen year, it so happens to be the 2,567th anniversary of the birth of our Former Teacher Confucius; thus is this piece respectfully offered in praise:
 
