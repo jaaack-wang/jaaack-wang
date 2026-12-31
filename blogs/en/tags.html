@@ -27,7 +27,8 @@ permalink: /blogs/en/tags/
       <h1>English tags</h1>
     </header>
 
-    {% assign english_posts = site.posts | where: "lang", "en" %}
+    {% include writing-posts.html %}
+    {% assign english_posts = current_posts | concat: archive_posts | where: "lang", "en" %}
     {% assign tag_names_csv = english_posts | map: "tags" | join: "," %}
     {% assign tag_names = tag_names_csv | split: "," | uniq | sort_natural %}
 

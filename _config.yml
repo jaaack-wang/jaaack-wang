@@ -10,14 +10,14 @@ markdown: kramdown
 # Pretty blog URLs like /blog/2025/08/15/my-post/
 permalink: /blogs/:year/:month/:slug/
 
-# Posts before this year appear in /blogs/archive/ instead of /blogs/.
+# Select older works for listing by year and pair_id in _data/archive.yml.
 writing_archive_year: 2020
 
 social_image: /images/me.png
 
-# GitHub Pages allows this plugin; it auto-generates /feed.xml (RSS)
-plugins:
-  - jekyll-feed
+# The Atom template in feed.xml uses the same selection as the archive.
+feed:
+  posts_limit: 10
 
 # Local preview dependencies and generated files live here.
 exclude:

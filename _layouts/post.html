@@ -116,62 +116,62 @@
         {{ content }}
       </div>
 
-      {% assign cutoff = site.writing_archive_year | default: 2020 | plus: 0 %}
+      {% include writing-posts.html %}
       {% assign post_year = page.date | date: "%Y" | plus: 0 %}
-      {% assign is_archive = false %}
-      {% if post_year < cutoff %}
-      {% assign is_archive = true %}
+      {% if post_year < archive_cutoff %}
+        {% assign nav_posts = archive_posts %}
+        {% assign back_url = '/blogs/archive/' %}
+        {% assign back_label = 'Back to Archive' %}
+      {% else %}
+        {% assign nav_posts = current_posts %}
+        {% assign back_url = '/blogs/' %}
+        {% assign back_label = 'Back to writing' %}
       {% endif %}
 
       {% assign nav_pool = "" | split: "" %}
-      {% for candidate in site.posts %}
-      {% assign candidate_raw = candidate.is_translation | default: candidate.translated | default: false %}
-      {% assign candidate_json = candidate_raw | jsonify %}
-      {% assign candidate_is_translated = false %}
-      {% if candidate_raw == true or candidate_json == '"true"' or candidate_json == 'true' %}
-      {% assign candidate_is_translated = true %}
-      {% endif %}
-      {% assign candidate_year = candidate.date | date: "%Y" | plus: 0 %}
-      {% assign candidate_is_archive = false %}
-      {% if candidate_year < cutoff %}
-      {% assign candidate_is_archive = true %}
-      {% endif %}
-      {% if candidate_is_translated == is_translated and candidate_is_archive == is_archive %}
-      {% assign nav_pool = nav_pool | push: candidate %}
-      {% endif %}
+      {% for candidate in nav_posts %}
+        {% assign candidate_raw = candidate.is_translation | default: candidate.translated | default: false %}
+        {% assign candidate_json = candidate_raw | jsonify %}
+        {% assign candidate_is_translated = false %}
+        {% if candidate_raw == true or candidate_json == '"true"' or candidate_json == 'true' %}
+          {% assign candidate_is_translated = true %}
+        {% endif %}
+        {% if candidate_is_translated == is_translated %}
+          {% assign nav_pool = nav_pool | push: candidate %}
+        {% endif %}
       {% endfor %}
 
       {% assign newer_post = nil %}
       {% assign older_post = nil %}
       {% for candidate in nav_pool %}
-      {% if candidate.url == page.url %}
-      {% assign current_index = forloop.index0 %}
-      {% if current_index > 0 %}
-      {% assign newer_index = current_index | minus: 1 %}
-      {% assign newer_post = nav_pool[newer_index] %}
-      {% endif %}
-      {% assign older_index = current_index | plus: 1 %}
-      {% if older_index < nav_pool.size %} {% assign older_post=nav_pool[older_index] %} {% endif %} {% break %} {%
-        endif %} {% endfor %} {% if newer_post or older_post %} <nav class="post-navigation"
-        aria-label="Adjacent posts">
-        <div>
-          {% if older_post %}<a href="{{ older_post.url | relative_url }}">← Older<br><span>{{ older_post.title
-              }}</span></a>{% endif %}
-        </div>
-        <div class="post-navigation-newer">
-          {% if newer_post %}<a href="{{ newer_post.url | relative_url }}">Newer →<br><span>{{ newer_post.title
-              }}</span></a>{% endif %}
-        </div>
-        </nav>
+        {% if candidate.url == page.url %}
+          {% unless forloop.first %}
+            {% assign newer_index = forloop.index0 | minus: 1 %}
+            {% assign newer_post = nav_pool[newer_index] %}
+          {% endunless %}
+          {% unless forloop.last %}
+            {% assign older_post = nav_pool[forloop.index] %}
+          {% endunless %}
+          {% break %}
         {% endif %}
+      {% endfor %}
 
-        {% if is_archive %} {% assign back_url='/blogs/archive/' %} {% assign back_label='Back to Archive' %} {%
-          else %} {% assign back_url='/blogs/' %} {% assign back_label='Back to writing' %} {% endif %} <footer
-          class="post-footer">
-          <p class="post-legal">&copy; {{ page.date | date: "%Y" }} {{ site.title }}. No automated scraping, dataset
-            inclusion, or machine-learning training without written permission.</p>
-          <p><a href="{{ back_url | relative_url }}">← {{ back_label }}</a></p>
-          </footer>
+      {% if newer_post or older_post %}
+        <nav class="post-navigation" aria-label="Adjacent posts">
+          <div>
+            {% if older_post %}<a href="{{ older_post.url | relative_url }}">← Older<br><span>{{ older_post.title }}</span></a>{% endif %}
+          </div>
+          <div class="post-navigation-newer">
+            {% if newer_post %}<a href="{{ newer_post.url | relative_url }}">Newer →<br><span>{{ newer_post.title }}</span></a>{% endif %}
+          </div>
+        </nav>
+      {% endif %}
+
+      <footer class="post-footer">
+        <p class="post-legal">&copy; {{ page.date | date: "%Y" }} {{ site.title }}. No automated scraping, dataset
+          inclusion, or machine-learning training without written permission.</p>
+        <p><a href="{{ back_url | relative_url }}">← {{ back_label }}</a></p>
+      </footer>
     </article>
 
     {% if sibling %}

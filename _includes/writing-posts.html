@@ -1,0 +1,24 @@
+{%- comment -%}
+  Keep both languages in reverse chronological order for navigation and feeds.
+  Only the archive list and its count use one row per work, oldest first.
+{%- endcomment -%}
+{%- assign archive_cutoff = site.writing_archive_year | default: 2020 | plus: 0 -%}
+{%- assign current_posts = "" | split: "" -%}
+{%- assign archive_posts = "" | split: "" -%}
+{%- for item in site.posts -%}
+  {%- assign item_year = item.date | date: "%Y" -%}
+  {%- assign year_number = item_year | plus: 0 -%}
+  {%- if year_number >= archive_cutoff -%}
+    {%- assign current_posts = current_posts | push: item -%}
+  {%- elsif site.data.archive[item_year] contains item.pair_id -%}
+    {%- assign archive_posts = archive_posts | push: item -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- assign archive_works = archive_posts | where_exp: "post", "post.is_translation != true" | reverse -%}
+{%- assign first_year = archive_works.first.date | date: "%Y" -%}
+{%- assign last_year = archive_works.last.date | date: "%Y" -%}
+{%- assign archive_years = first_year -%}
+{%- if first_year != last_year -%}
+  {%- assign archive_years = first_year | append: "–" | append: last_year -%}
+{%- endif -%}

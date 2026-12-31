@@ -3,12 +3,13 @@ layout: null
 title: "Writing Archive"
 permalink: /blogs/archive/
 ---
+{% include writing-posts.html %}
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Archived writing by Zhengxiang Wang, 2015–2019.">
+  <meta name="description" content="Archived writing by Zhengxiang Wang{% if archive_works.size > 0 %}, {{ archive_years }}{% endif %}.">
   <title>Writing Archive — {{ site.title }}</title>
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="icon" href="{{ '/images/me.png' | relative_url }}">
@@ -33,37 +34,31 @@ permalink: /blogs/archive/
       <p>Earlier work from high school and college.</p>
     </header>
 
-    {% assign cutoff = site.writing_archive_year | default: 2020 %}
-    {% assign originals = site.posts | where_exp: "post", "post.is_translation != true" %}
-    {% assign archive_posts = originals | sort: "date" %}
-    {% assign grouped = archive_posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+    {% assign grouped = archive_works | group_by_exp: "post", "post.date | date: '%Y'" %}
 
     <div class="archive-years">
       {% for year in grouped %}
-        {% assign year_number = year.name | plus: 0 %}
-        {% if year_number < cutoff %}
-          <section class="archive-year" aria-labelledby="year-{{ year.name }}">
-            <h2 id="year-{{ year.name }}">{{ year.name }}</h2>
-            <div class="writing-list">
-              {% for post in year.items %}
-                {% assign translations = site.posts | where: "pair_id", post.pair_id | where: "is_translation", true %}
-                {% if post.approx_date %}
-                  {% assign translations = translations | where: "approx_date", post.approx_date %}
-                {% endif %}
-                {% assign translated_post = translations | first %}
-                <article class="writing-row">
-                  {% include post-date.html post=post %}
-                  <div class="archive-title-pair">
-                    <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-                    {% if translated_post %}
-                      <p><a href="{{ translated_post.url | relative_url }}">{{ translated_post.title }}</a></p>
-                    {% endif %}
-                  </div>
-                </article>
-              {% endfor %}
-            </div>
-          </section>
-        {% endif %}
+        <section class="archive-year" aria-labelledby="year-{{ year.name }}">
+          <h2 id="year-{{ year.name }}">{{ year.name }}</h2>
+          <div class="writing-list">
+            {% for post in year.items %}
+              {% assign translations = archive_posts | where: "pair_id", post.pair_id | where: "is_translation", true %}
+              {% if post.approx_date %}
+                {% assign translations = translations | where: "approx_date", post.approx_date %}
+              {% endif %}
+              {% assign translated_post = translations | first %}
+              <article class="writing-row">
+                {% include post-date.html post=post %}
+                <div class="archive-title-pair">
+                  <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+                  {% if translated_post %}
+                    <p><a href="{{ translated_post.url | relative_url }}">{{ translated_post.title }}</a></p>
+                  {% endif %}
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
       {% endfor %}
     </div>
   </main>
